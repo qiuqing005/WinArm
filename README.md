@@ -22,7 +22,16 @@
 
 ### Windows 11 ARM64 · 中文桌面
 
-完整桌面环境正在上传。全部分卷核对通过后，下载入口会显示在这里。
+[全部 14 卷（约 6.95 GiB）](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-windows) · [分卷和整包 SHA-256](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.sha256)
+
+逐卷下载：[001](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.001) · [002](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.002) · [003](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.003) · [004](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.004) · [005](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.005) · [006](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.006) · [007](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.007)
+
+[008](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.008) · [009](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.009) · [010](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.010) · [011](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.011) · [012](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.012) · [013](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.013) · [014](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.014)
+
+1. 把 `.001` 至 `.014` 全部放在同一个文件夹，保持文件名不变。用 7-Zip 或支持 7z 分卷的工具打开 **`.001`，只解压一次**。
+2. 得到 `windows-mobile-03.waimg`（7,463,906,163 字节）。建议在电脑解压，只将这个文件复制到手机。手机上保留整包和初装工作盘实测共约 23.7 GiB，还需预留运行空间。手机本地解压需额外存放分卷。
+3. 点「安装环境包」，选择 `.waimg`，安装后点「启动 Windows」。建议先用 2 核、4 GiB。保持前台，出现「系统准备工具」时点「取消」。
+4. 退出前保存文件，在 Windows 开始菜单关机。看到「客体已正常关机」再返回。
 
 ## 实测范围
 
