@@ -1,60 +1,39 @@
-# 启舱 · WinArm 0.4.0
+# 启舱 · WinArm 2.0.0
 
-**[下载 Android 安装包（约 55 MiB）](https://github.com/qiuqing005/WinArm/releases/download/v0.4.0/WinArm-0.4.0.apk)** · [安装包校验值](https://github.com/qiuqing005/WinArm/releases/download/v0.4.0/SHA256SUMS.txt) · [版本说明](https://github.com/qiuqing005/WinArm/releases/tag/v0.4.0)
+**[下载 Android 安装包（约 56 MiB）](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/WinArm-2.0.0.apk)** · [校验值](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/SHA256SUMS.txt) · [版本说明](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0)
 
-适用于 Android 15 及以上的 ARM64 或 x86_64 设备，无需 Root、ADB 或 Termux。**手机只需安装 APK。** Linux 命令行已内置，Windows 可在应用内直接下载、校验并安装。
+在 Android 手机上本地运行 Linux 或 Windows。目标系统为 Android 15 及以上的 ARM64 或 x86_64。**只需安装 APK**，日常无需 Root、ADB、Termux 或电脑。首次打开先看「本机适配建议」。
 
-## 首次运行
-
-1. 安装后打开「启舱」。已有同签名旧版请先正常关闭客体，再直接覆盖安装。**卸载或清除应用数据会删除工作盘和 Linux 存档。**
-2. 在 Windows ARM64 区域点「下载环境包」，选择下面的一种环境。建议用 Wi-Fi，允许通知后可以在后台查看进度。
-
-| 环境 | 下载量 | 建议可用空间 | 安装完成后 |
-| --- | ---: | ---: | --- |
-| Windows 11 ARM64 中文桌面 | 6.95 GiB | 30 GiB | 点「启动 Windows」，建议先选 2 核、4 GiB |
-| Windows PE ARM64 只读命令行 | 603 MiB | 2 GiB | 点「启动 Windows PE」，输入 `ver` 查看版本 |
-
-应用自动校验每个附件和完整环境包，直接读取 Windows 11 的 14 卷，**无需手动合并或解压**。点「停止并保留下载」后，再次选择同一环境即可续传。安装完成后自动清理该环境的下载缓存。
-
-**两个环境共用一个工作盘槽。** 已有工作盘时会阻止新安装。移除工作盘会丢失其中的改动。使用 Windows 时，请在系统内正常关机后再返回。
-
-只用 Linux 可直接点「启动 Linux」，输入 `uname -a`。退出前点「存档 → 保存会话」。要先检查本机显示和引导，可点「测试本机显示与引导」。
+| [应用首页](docs/images/home-200.png) | [Debian 13 · LXQt](docs/images/lxqt-200.png) | [Windows 11 精简版](docs/images/slim11-200.png) | [Windows 10 精简版](docs/images/slim10-200.png) |
+| --- | --- | --- | --- |
+| ![首页](docs/images/home-200.png) | ![Linux 桌面](docs/images/lxqt-200.png) | ![Windows 11 桌面](docs/images/slim11-200.png) | ![Windows 10 桌面](docs/images/slim10-200.png) |
 
 ## 环境包
 
-以下是**离线导入备选方式**。应用内下载使用同一批已发布的 0.3.0 环境资源，无需另下载这些文件。也可用「导入并检查系统盘」选择本机已安装系统的 ARM64 GPT RAW 整盘。请仅使用有权使用的介质。
+在应用里选择系统即可下载、校验和安装。下表的链接供离线准备时使用。下载中途可以点「停止并保留下载」，重选同一环境继续。已有 Windows 工作盘时先到「Windows 实例与备份」新建空实例。
 
-### Windows PE ARM64 · 只读命令行
+| 系统 | 应用内入口与用途 | 下载量 | 建议可用空间 |
+| --- | --- | ---: | ---: |
+| Linux 命令行 | 启动 Linux 命令行，可保存会话 | 已内置 | 另留存档空间 |
+| [Debian 13 ARM64](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-linux) | Linux 图形桌面 → 下载并安装 Debian。XFCE 和 LXQt 共用文件，正常关机后切换 | 669 MiB | 2.8 GiB 起 |
+| [Windows 11 深度精简版](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-win11-slim) | 下载环境包 → Windows 11 深度精简版。首次占用 8.81 GiB，带网卡驱动和 VC++ v14 | 6.88 GiB | 20 GiB |
+| [Windows 10 深度精简版](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-win10-slim) | 下载环境包 → Windows 10 深度精简版。首次占用 5.88 GiB，带网卡驱动，优先用 ARM64 程序 | 4.76 GiB | 15 GiB |
+| [完整 Windows 11](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-windows) | 下载环境包 → Windows 11。首次占用 16.73 GiB | 6.95 GiB | 30 GiB |
+| [Windows PE](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-pe) | 下载环境包 → Windows PE。只读维护命令行 | 603 MiB | 2 GiB |
 
-[下载 windows-pe-03.waimg（约 603 MiB）](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-pe/windows-pe-03.waimg) · [SHA-256](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-pe/windows-pe-03.waimg.sha256) · [PE 版本说明](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-pe)
+**如何选 Windows**：运行桌面软件优先用 Windows 11。Windows 10 精简版不支持 x64，部分 x86 程序、PowerShell 和安装器在测试中无响应，桌面 VC++ 未能预装。两套精简版都保留系统更新、Defender、商店和组件存储。软件兼容性取决于程序和依赖。系统包不附带授权或密钥。
 
-无需解压。点「安装环境包」，选择下载的 `.waimg`，装好后点「启动 Windows PE」。展开为 768 MiB，客体内存 3 GiB。可输入 `ver` 检查版本，输入 `wpeutil shutdown` 关机。
+## 第一次进入桌面
 
-### Windows 11 ARM64 · 中文桌面
+- **Linux**：启动前可勾选共享网络。从底部「运行」打开终端、运行环境或交换盘，等命令填好后按回车。中文输入可用剪贴板。
+- **Windows**：建议从两核、4096 MiB 开始，另给 Android 留出内存。出现「系统准备工具」时点「取消」。联网请勾选 NAT，精简版直接选「VirtIO 网卡 · 已装驱动」。完整原版首次选「VirtIO 网卡 + 只读驱动盘」，在 `WADRIVERS` 盘以管理员身份运行 `INSTALL.CMD`，正常关机后改用已装驱动选项。
+- **文件与运行库**：在首页「文件交换」导入文件，或下载 [VC++ v14 和 .NET 10 桌面运行时](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-runtimes)。Windows 客体中打开 `WINARM` 盘，运行 `WinArm-Runtime.cmd`，按程序架构选择组件。
+- **保存与升级**：关机后再切换实例、备份或覆盖安装。0.4.0 工作盘会作为默认实例保留。应用内备份未加密，不含交换盘。卸载或清除应用数据前，将所需备份和交换盘文件导出。
 
-[全部 14 卷（约 6.95 GiB）](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-windows) · [分卷和整包 SHA-256](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.sha256)
+默认使用软件模拟，Windows 启动可能需要数十分钟。切至后台默认暂停，可选限时后台。Root 增强仅提供可选检测和临时进程保护。截图来自 Android 16 x86_64 模拟器，尚无 ARM64 实体手机、Root 授权、KVM、游戏帧率或续航实测。
 
-逐卷下载：[001](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.001) · [002](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.002) · [003](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.003) · [004](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.004) · [005](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.005) · [006](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.006) · [007](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.007)
+## 离线安装与源码
 
-[008](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.008) · [009](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.009) · [010](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.010) · [011](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.011) · [012](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.012) · [013](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.013) · [014](https://github.com/qiuqing005/WinArm/releases/download/v0.3.0-windows/windows-mobile-03.7z.014)
+Debian 导入 `.wagui`，Windows 导入 `.waimg`。两套精简版是从 `.001` 开始的原始分卷，离线时按顺序二进制拼接并核对 SHA-256。完整原版为 7z 分卷，打开 `.001` 解压一次。**应用内安装不需要手动处理分卷。**
 
-1. 把 `.001` 至 `.014` 全部放在同一个文件夹，保持文件名不变。用 7-Zip 或支持 7z 分卷的工具打开 **`.001`，只解压一次**。
-2. 得到 `windows-mobile-03.waimg`（7,463,906,163 字节）。建议在电脑解压，只将这个文件复制到手机。手机上保留整包和初装工作盘实测共约 23.7 GiB，还需预留运行空间。手机本地解压需额外存放分卷。
-3. 点「安装环境包」，选择 `.waimg`，安装后点「启动 Windows」。建议先用 2 核、4 GiB。保持前台，出现「系统准备工具」时点「取消」。
-4. 退出前保存文件，在 Windows 开始菜单关机。看到「客体已正常关机」再返回。
-
-## 实测范围
-
-0.4.0 在 Android 16 x86_64 模拟器中实测了两套环境的 GitHub 断点续传、校验和安装。测试使用部分预填的缓存，Windows 11 的 14 卷均由 APK 联网补齐。两套工作盘的 SHA-256 均与验收原盘一致。未做全量联网下载或 ARM64 真机测试。
-
-[选择环境](docs/images/choose-040.png) · [Windows 11 安装完成](docs/images/windows-040.png) · [PE 安装完成](docs/images/pe-040.png)
-
-下面的运行画面来自 0.3.0 的 Android 16 x86_64 模拟器。Windows 使用 QEMU 软件模拟，双核、4 GiB 的测试中约 21 分钟时看到桌面。本版不提供 Windows 客体联网、音频或 3D 加速。
-
-![WinArm 内运行的 Windows 11 ARM64 中文桌面](docs/images/windows.png)
-
-[应用首页](docs/images/home.png) · [PE 命令行实测](docs/images/pe.png)
-
-## 源码和诊断
-
-下载 [WinArm-0.4.0-source.zip](https://github.com/qiuqing005/WinArm/releases/download/v0.4.0/WinArm-0.4.0-source.zip) 查看本版项目源码、依赖索引和验收记录。压缩包内的文档记录了发布前的状态，环境包下载入口以本页为准。GitHub 自动生成的 `Source code` 只打包此分发仓库的文件。手机安装无需 [电脑端 ADB 诊断程序](https://github.com/qiuqing005/WinArm/releases/download/v0.4.0/WinArm-Adb-0.4.0.jar)。
+[项目源码与验收记录](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/WinArm-2.0.0-source.zip) · [可选电脑诊断程序](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/WinArm-Adb-2.0.0.jar) · [0.4.0 与原版分卷离线说明](README-0.4.0.md)。GitHub 自动生成的 Source code 只包含分发仓库文件。
