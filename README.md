@@ -1,6 +1,6 @@
-# 启舱 · WinArm 2.0.0
+# 启舱 · WinArm 2.0.0（构建 20001）
 
-**[下载 Android 安装包（约 56 MiB）](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/WinArm-2.0.0.apk)** · [校验值](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/SHA256SUMS.txt) · [版本说明](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0)
+**[下载 Android 安装包（约 24.3 MiB）](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk)** · [文件大小清单](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/FILES.txt) · [本次修复](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20001) · [保留的首发版](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0)
 
 在 Android 手机上本地运行 Linux 或 Windows。目标系统为 Android 15 及以上的 ARM64 或 x86_64。**只需安装 APK**，日常无需 Root、ADB、Termux 或电脑。首次打开先看「本机适配建议」。
 
@@ -21,7 +21,9 @@
 | [完整 Windows 11](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-windows) | 下载环境包 → Windows 11。首次占用 16.73 GiB | 6.95 GiB | 30 GiB |
 | [Windows PE](https://github.com/qiuqing005/WinArm/releases/tag/v0.3.0-pe) | 下载环境包 → Windows PE。只读维护命令行 | 603 MiB | 2 GiB |
 
-**如何选 Windows**：运行桌面软件优先用 Windows 11。Windows 10 精简版不支持 x64，部分 x86 程序、PowerShell 和安装器在测试中无响应，桌面 VC++ 未能预装。两套精简版都保留系统更新、Defender、商店和组件存储。软件兼容性取决于程序和依赖。系统包不附带授权或密钥。
+**如何选 Windows**：运行桌面软件优先用 Windows 11。Windows 10 精简版不支持 x64，桌面 VC++ 需要另装。修复版已通过 x86 命令行、PowerShell 和 x86 C 运行库样例测试。部分从自定义入口直接返回的 x86 程序仍可能退出缓慢、退出码不符。安装运行库时请保持前台，避免暂停。两套精简版都保留系统更新、Defender、商店和组件存储。系统包不附带授权或密钥。
+
+**升级已有系统**：从客体正常关机后覆盖安装 APK。已有 Win10 工作盘可直接用。若交换盘里有旧脚本，先在「文件交换 → 放入 Windows 运行环境工具」确认更新，再下载运行库。不要卸载或清除数据。
 
 ## 第一次进入桌面
 
@@ -36,4 +38,6 @@
 
 Debian 导入 `.wagui`，Windows 导入 `.waimg`。两套精简版是从 `.001` 开始的原始分卷，离线时按顺序二进制拼接并核对 SHA-256。完整原版为 7z 分卷，打开 `.001` 解压一次。**应用内安装不需要手动处理分卷。**
 
-[项目源码与验收记录](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/WinArm-2.0.0-source.zip) · [可选电脑诊断程序](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0/WinArm-Adb-2.0.0.jar) · [0.4.0 与原版分卷离线说明](README-0.4.0.md)。GitHub 自动生成的 Source code 只包含分发仓库文件。
+[项目源码与验收记录](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001-source.zip) · [可选电脑诊断程序](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-Adb-2.0.0-20001.jar) · [0.4.0 与原版分卷离线说明](README-0.4.0.md)。GitHub 自动生成的 Source code 只包含分发仓库文件。
+
+引擎构建：[QEMU 11.1.4 上游源码](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/qemu-11.1.4.tar.xz)。补丁和构建说明见项目源码中的 `runtime/CROSS-BUILD.md`。
