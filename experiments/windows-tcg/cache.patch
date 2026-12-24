@@ -1,0 +1,117 @@
+--- a/android/src/dev/winarm/loader/DesktopEngine.java
++++ b/android/src/dev/winarm/loader/DesktopEngine.java
+@@ -51,6 +51,8 @@
+     private volatile Listener listener;
+     private final Mode mode;
+     private final int desiredCores, desiredMemory;
++    private final boolean requestLargeTb;
++    private int tbMiB = 128;
+     private final boolean audio, network, tryKvm, shareFiles, virtio, driverDisk, compact;
+     private volatile int cores, pid;
+     private volatile boolean kvm, exchange;
+@@ -79,6 +81,7 @@
+         this.mode = mode;
+         desiredCores = options.getIntExtra("cores", 0);
+         desiredMemory = options.getIntExtra("ram", 0);
++        requestLargeTb = mode == Mode.DESKTOP && options.getBooleanExtra("largeTb", false);
+         audio = mode != Mode.TEST && options.getBooleanExtra("audio", false);
+         network = mode != Mode.TEST && options.getBooleanExtra("net", false);
+         virtio = network && mode == Mode.DESKTOP && options.getBooleanExtra("virtio", false);
+@@ -213,6 +216,8 @@
+             memoryMiB = selected.memoryMiB;
+             profile = windows10 ? "Windows 10 兼容模式 · Cortex-A72 · " + selected.reason : selected.reason;
+             kvm = selected.kvm;
++            tbMiB = requestLargeTb && selected.allowLargeTb ? 256 : 128;
++            if (mode == Mode.DESKTOP && !kvm) profile += " · 翻译缓存 " + tbMiB + " MiB";
+             return;
+         }
+         ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
+@@ -233,7 +238,7 @@
+                 "-L", data.getAbsolutePath(), "-no-user-config", "-nodefaults",
+                 "-machine", "virt,gic-version=3,highmem-ecam=off,highmem-mmio=off"
+                         + (windows10 ? ",virtualization=on" : ""),
+-                "-accel", kvm ? "kvm" : "tcg,thread=multi,tb-size=128",
++                "-accel", kvm ? "kvm" : "tcg,thread=multi,tb-size=" + tbMiB,
+                 "-cpu", windows10 ? "cortex-a72,x-winarm-subword=on" : kvm ? "host" : "max,sve=off,pauth=off",
+                 "-m", String.valueOf(memoryMiB), "-smp", String.valueOf(cores),
+                 // The client sends physical Shift and US scan codes. Don't infer
+--- a/android/src/dev/winarm/loader/EngineProfile.java
++++ b/android/src/dev/winarm/loader/EngineProfile.java
+@@ -15,16 +15,18 @@
+ /** Resolve immediately before launching the desktop, on its worker thread. Never cache a probe. */
+ final class EngineProfile {
+     final int cores, memoryMiB;
+-    final boolean kvm;
++    final boolean kvm, allowLargeTb;
+     final String reason;
+     private final String adjustment;
+     private static final int[] RAM = {1024, 1536, 2048, 3072, 4096, 5120};
+     private static final long MIB = 1L << 20;
+
+-    private EngineProfile(int cores, int memoryMiB, boolean kvm, String accelerator, String adjustment) {
++    private EngineProfile(int cores, int memoryMiB, boolean kvm, boolean allowLargeTb,
++                          String accelerator, String adjustment) {
+         this.cores = cores;
+         this.memoryMiB = memoryMiB;
+         this.kvm = kvm;
++        this.allowLargeTb = allowLargeTb;
+         this.adjustment = adjustment;
+         this.reason = accelerator + adjustment;
+     }
+@@ -44,7 +46,7 @@
+         boolean kvm = failure == null;
+         int actual = kvm ? Math.min(testedCores, cores) : cores;
+         String accel = kvm ? "KVM 预检通过，尚未验证客体启动" : "KVM 未启用：" + failure + "，已回退 TCG";
+-        return new EngineProfile(actual, memoryMiB, kvm, accel, adjustment
++        return new EngineProfile(actual, memoryMiB, kvm, !kvm && allowLargeTb, accel, adjustment
+                 + (actual != cores ? " · 仅使用已预检的核数" : ""));
+     }
+
+@@ -175,7 +177,10 @@
+                     requested > budget ? "按可用内存降档" : "按支持档位调整") + "至 " + memory + " MiB";
+             if (count != requestedCores) note += " · " + (thermal >= PowerManager.THERMAL_STATUS_MODERATE
+                     ? "温控" + heat() : tight ? "内存余量较小" : "按可用核心数") + "，使用 " + count + " 核";
+-            return new EngineProfile(count, memory, false, "TCG 软件模拟", note);
++            boolean largeTb = !linux && !pe && budget - memory >= 1024
++                    && thermal >= PowerManager.THERMAL_STATUS_NONE
++                    && thermal < PowerManager.THERMAL_STATUS_MODERATE;
++            return new EngineProfile(count, memory, false, largeTb, "TCG 软件模拟", note);
+         }
+     }
+ }
+--- a/android/src/dev/winarm/loader/MainActivity.java
++++ b/android/src/dev/winarm/loader/MainActivity.java
+@@ -402,6 +402,8 @@
+             kvm.setEnabled(false);
+             kvm.setTextColor(SOFT);
+         }
++        CheckBox largeTb = desktop ? option(host, panel,
++                "本次试用 256 MiB 翻译缓存（仅软件模拟，余量不足时用 128 MiB）", false) : null;
+         CheckBox compact = option(host, panel, "节省显示内存（16 位色，渐变较粗）",
+                 prefs.getBoolean(prefix + "compact", false));
+         if (host.getSystemService(android.app.ActivityManager.class).isLowRamDevice()) {
+@@ -475,6 +477,7 @@
+             host.startActivity(new Intent(host, DesktopActivity.class).putExtra("mode", mode.name())
+                     .putExtra("cores", n).putExtra("ram", m).putExtra("audio", audio.isChecked())
+                     .putExtra("exchange", exchange.isChecked())
++                    .putExtra("largeTb", largeTb != null && largeTb.isChecked())
+                     .putExtra("compact", compact.isChecked())
+                     .putExtra("virtio", nic == 0 || nic == 1).putExtra("driverDisk", nic == 0)
+                     .putExtra("net", network.isChecked()).putExtra("kvm", kvm.isChecked()));
+--- a/tests/EngineProfileTest.java
++++ b/tests/EngineProfileTest.java
+@@ -56,6 +56,14 @@
+         for (int heat = 4; heat <= 6; heat++) refused(host(7500, 8, heat), true, false, "降温");
+         check(host(7500, 8, -1).describe().contains("未报告"), "Unknown temperature");
+         EngineProfile kvm = windows.afterProbe(2, null);
++        check(!kvm.allowLargeTb, "KVM has no TCG cache");
++        check(host(6144, 4, 1).select(false, false, 2, 4096).allowLargeTb, "Large cache threshold");
++        check(!host(6143, 4, 0).select(false, false, 2, 4096).allowLargeTb, "Protect headroom");
++        check(!normal.select(true, false, 2, 2048).allowLargeTb, "Linux default");
++        check(!normal.select(false, true, 2, 3072).allowLargeTb, "PE default");
++        for (int heat : new int[]{-1, 2, 3})
++            check(!host(7500, 4, heat).select(false, false, 2, 4096).allowLargeTb, "Heat " + heat);
++        check(windows.afterProbe(2, "denied").allowLargeTb, "Fallback uses current snapshot");
+         check(kvm.kvm && kvm.cores == 2 && kvm.reason.contains("尚未验证"), "Only tested cores");
+         EngineProfile tcg = windows.afterProbe(2, "没有设备权限");
+         check(!tcg.kvm && tcg.cores == 4 && tcg.reason.contains("没有设备权限，已回退 TCG"), tcg.reason);
