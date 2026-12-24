@@ -6,6 +6,8 @@
 
 通过文件交换把 [GuestTrial.ps1](GuestTrial.ps1) 复制到客体。在文件所在目录打开原生 ARM64 Windows PowerShell，用当前桌面用户运行。脚本检查 C 盘序列号 WINARMOS。
 
+Windows 客户端默认的 Restricted 策略会阻止本地脚本运行。核对脚本内容后，在每个用于测试的 PowerShell 窗口先运行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`，只对当前进程生效。若组策略限制运行或文件带有网络来源标记，请使用管理员认可的签名版本和执行策略。
+
 | 分组 | 操作 |
 | --- | --- |
 | 对照 | 运行 `./GuestTrial.ps1`，记录压缩状态、透明度、任务栏动画和窗口动画 |
