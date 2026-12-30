@@ -1,0 +1,9 @@
+WinArm-Game/1 mtool 1
+change=按引擎匹配 MTool 组件，优先定位手机 MTool/Games。支持游戏库双向复制和打开工具。
+export=先打开一次 MTool，再选手机存储里的 MTool/Games。复制后在 MTool 的「游戏库」刷新。若该目录不可选，请另选普通目录，再到 MTool 导入。
+import=在 MTool/Games 下选一个游戏文件夹。只复制该目录内的数据，翻译服务和工具设置不会一并导入。
+rpg=适用于 XP、VX 或 VX Ace。请按 MTool 内提示准备对应的 RPG Maker 运行组件。
+rm2k=可尝试 MTool 的 RPG Maker 2000 / 2003 运行支持。请按工具提示准备相应组件。
+web=在游戏库刷新并选择 MV / MZ 游戏，翻译选项在 MTool 内设置。
+renpy=请按 MTool 提示准备对应的 Ren’Py 运行组件，翻译选项在工具内设置。
+end

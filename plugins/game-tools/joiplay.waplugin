@@ -1,0 +1,10 @@
+WinArm-Game/1 joiplay 1
+change=按游戏引擎推荐 JoiPlay 组件，提示要选择的入口。支持复制到手机、记住游戏库位置、从手机导入副本。
+export=在系统选择器里选存放游戏的上级文件夹。复制完成后，在 JoiPlay 点「＋ → 添加游戏」，选择提示的入口文件。
+import=在手机游戏库中选择一个完整的游戏文件夹，不要选整个库。
+rpg=XP、VX、VX Ace 需要 RPG Maker Plugin。
+web=用主程序的网页引擎，添加游戏时选择 HTML 入口。
+renpy=按游戏的引擎版本选择 Ren’Py 7 或 8 插件；仅凭目录不能判断版本。
+godot=仅建议尝试 GDScript 游戏。按游戏版本选 Godot 3 或 4 插件。
+ruffle=Flash 游戏需要 Ruffle Plugin。
+end
