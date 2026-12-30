@@ -1,14 +1,35 @@
-# 启舱 · WinArm 2.0.0（构建 20001）
+# 启舱 · WinArm
 
-**[下载 Android 安装包（约 24.3 MiB）](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk)** · [文件大小清单](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/FILES.txt) · [本次修复](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20001) · [保留的首发版](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0)
+在 Android 上运行 Windows 程序，或安装独立的 Linux、Windows 系统。**两个 APK 可分别安装，按用途选一个即可。**
 
-在 Android 手机上本地运行 Linux 或 Windows。目标系统为 Android 15 及以上的 ARM64 或 x86_64。**只需安装 APK**，日常无需 Root、ADB、Termux 或电脑。首次打开先看「本机适配建议」。
+| 想做什么 | 下载 Android 安装包 | 系统要求 |
+| --- | --- | --- |
+| 直接打开 EXE、MSI，试用 Windows 桌面软件或游戏 | **[Windows 应用 20003 · 预览版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20003/WinArm-Apps-20003-arm64-v8a.apk)** · 625.45 MiB | Android 11+，ARM64 |
+| 使用 Debian 桌面、Windows 10 / 11 虚拟机或 PE | **[WinArm 20001 · 正式版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk)** · 24.3 MiB | Android 15+，ARM64 或 x86_64 |
+
+## Windows 应用 20003 · 预览版
+
+内置 Linux 图形桌面、Wine、初始 C 盘和可选的 .NET 10 运行库。直接安装 APK，无需 Root、ADB 或 Windows 镜像。**它是独立的离线应用，不会升级 20001，也不共用虚拟机工作盘。**
+
+1. 打开「启舱 · Windows 应用」，等待首次解包。安装后建议另留至少 3 GiB，程序和存档空间另计。
+2. 点「开始 → 导入 / 导出」。单个 EXE 或 MSI 选「从手机导入」；有 DLL、素材或数据目录时选「导入程序目录」。
+3. 选择主程序运行。再次打开用「运行 EXE」或「已安装应用」。
+
+> **预览范围**：本包已通过离线检查，尚未完成 Android 安装与运行验证。Unity 正式验收 0/82，兼容性、音画同步、存档重开和性能仍待实测。
+
+[安装、游戏设置和存档备份](docs/winapps-20003.md) · [20003 发布说明](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-apps-20003) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+
+## WinArm 20001 · 正式版
+
+首次打开先看「本机适配建议」，再从应用内选择环境包。日常无需 Root、ADB、Termux 或电脑。下方截图、系统下载、升级和源码说明均属于 **20001 主应用**。
+
+[文件大小清单](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/FILES.txt) · [20001 修复记录](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20001) · [保留的首发版](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0)
 
 | [应用首页](docs/images/home-200.png) | [Debian 13 · LXQt](docs/images/lxqt-200.png) | [Windows 11 精简版](docs/images/slim11-200.png) | [Windows 10 精简版](docs/images/slim10-200.png) |
 | --- | --- | --- | --- |
 | ![首页](docs/images/home-200.png) | ![Linux 桌面](docs/images/lxqt-200.png) | ![Windows 11 桌面](docs/images/slim11-200.png) | ![Windows 10 桌面](docs/images/slim10-200.png) |
 
-## 环境包
+## 主应用 20001 · 环境包
 
 在应用里选择系统即可下载、校验和安装。下表的链接供离线准备时使用。下载中途可以点「停止并保留下载」，重选同一环境继续。已有 Windows 工作盘时先到「Windows 实例与备份」新建空实例。
 
@@ -23,9 +44,9 @@
 
 **如何选 Windows**：运行桌面软件优先用 Windows 11。Windows 10 精简版不支持 x64，桌面 VC++ 需要另装。修复版已通过 x86 命令行、PowerShell 和 x86 C 运行库样例测试。部分从自定义入口直接返回的 x86 程序仍可能退出缓慢、退出码不符。安装运行库时请保持前台，避免暂停。两套精简版都保留系统更新、Defender、商店和组件存储。系统包不附带授权或密钥。
 
-**升级已有系统**：从客体正常关机后覆盖安装 APK。已有 Win10 工作盘可直接用。若交换盘里有旧脚本，先在「文件交换 → 放入 Windows 运行环境工具」确认更新，再下载运行库。不要卸载或清除数据。
+**升级主应用**：从客体正常关机后覆盖安装 20001 主应用 APK。已有 Win10 工作盘可直接用。若交换盘里有旧脚本，先在「文件交换 → 放入 Windows 运行环境工具」确认更新，再下载运行库。不要卸载或清除数据。
 
-## 第一次进入桌面
+## 主应用 20001 · 第一次进入桌面
 
 - **Linux**：启动前可勾选共享网络。从底部「运行」打开终端、运行环境或交换盘，等命令填好后按回车。中文输入可用剪贴板。
 - **Windows**：建议从两核、4096 MiB 开始，另给 Android 留出内存。出现「系统准备工具」时点「取消」。联网请勾选 NAT，精简版直接选「VirtIO 网卡 · 已装驱动」。完整原版首次选「VirtIO 网卡 + 只读驱动盘」，在 `WADRIVERS` 盘以管理员身份运行 `INSTALL.CMD`，正常关机后改用已装驱动选项。
@@ -34,10 +55,10 @@
 
 默认使用软件模拟，Windows 启动可能需要数十分钟。切至后台默认暂停，可选限时后台。Root 增强仅提供可选检测和临时进程保护。截图来自 Android 16 x86_64 模拟器，尚无 ARM64 实体手机、Root 授权、KVM、游戏帧率或续航实测。
 
-## 离线安装与源码
+## 主应用 20001 · 离线安装与源码
 
 Debian 导入 `.wagui`，Windows 导入 `.waimg`。两套精简版是从 `.001` 开始的原始分卷，离线时按顺序二进制拼接并核对 SHA-256。完整原版为 7z 分卷，打开 `.001` 解压一次。**应用内安装不需要手动处理分卷。**
 
-[项目源码与验收记录](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001-source.zip) · [可选电脑诊断程序](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-Adb-2.0.0-20001.jar) · [0.4.0 与原版分卷离线说明](README-0.4.0.md)。GitHub 自动生成的 Source code 只包含分发仓库文件。
+[20001 主应用源码与验收记录](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001-source.zip) · [可选电脑诊断程序](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-Adb-2.0.0-20001.jar) · [0.4.0 与原版分卷离线说明](README-0.4.0.md)。GitHub 自动生成的 Source code 只包含分发仓库文件。
 
 引擎构建：[QEMU 11.1.4 上游源码](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/qemu-11.1.4.tar.xz)。补丁和构建说明见项目源码中的 `runtime/CROSS-BUILD.md`。
