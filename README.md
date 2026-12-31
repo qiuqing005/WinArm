@@ -1,29 +1,32 @@
 # 启舱 · WinArm
 
-在 Android 上运行 Windows 程序，或使用 Linux、Windows 桌面。**试用 20009d 只需先下载主应用**，桌面和运行环境可在应用内按需安装。
+在 Android 上运行 Windows 程序，或使用 Linux、Windows 桌面。**试用 20010d 只需先下载主应用**，桌面和运行环境可在应用内按需安装。
 
 | 选择版本 | 下载 | 适用范围 |
 | --- | --- | --- |
-| **20009d · 公开预览版** | **[WinArm 主应用 · 24.81 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20009/WinArm-2.0.0.6-20009.apk)** | Android 11+，ARM64 可运行 EXE / MSI；ARM64 和 x86_64 可选快速 Linux |
+| **20010d · 公开预览版** | **[WinArm 主应用 · 24.81 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20010/WinArm-2.0.0.7-20010.apk)** | Android 11+，ARM64 可运行 EXE / MSI；ARM64 和 x86_64 可选快速 Linux |
 | **20001 · 正式版** | [WinArm 主应用 · 24.3 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk) | Android 15+，ARM64 或 x86_64；Debian、Windows 10 / 11 虚拟机和 PE |
 
-> 20009d 与 20001 是同一主应用的不同版本，不能并排安装。需要留在正式版的用户可继续使用 20001。升级前先保存、退出桌面并备份重要文件，勿卸载旧版。
+> 20010d 与 20001 是同一主应用的不同版本，不能并排安装。需要留在正式版的用户可继续使用 20001。升级前先保存、退出桌面并备份重要文件，勿卸载旧版。
 
-## WinArm 20009d · 从首页开始
+## WinArm 20010d · 修复部分程序启动后自动退出
 
-- **打开 EXE / MSI**：点「准备 Windows 应用 · EXE / MSI」。装过独立版的用户点「管理 Windows 应用环境」，把组件更新到 20009。导入完整文件夹或 ZIP 后再运行主程序。无需另装快速 Linux 或 Windows 镜像。
-- **换运行环境**：默认使用 Hangover。可在「Windows 工具 → Proton 管理」另装 ARM64 Proton。长按下载目录里的 EXE，检查运行库、试用或保存设置。两套 C 盘独立，支持单次切回。
-- **使用 Linux**：点「安装轻量桌面」或「安装快速 XFCE」，应用自动匹配架构。两种快速桌面共用文件。需要独立内核时仍可选完整 Debian。
+**从 20009 或旧独立版升级**：先安装上方主应用，再点「管理 Windows 应用环境 → 从 GitHub 下载并更新 · 20010」。看到「当前 20010」才表示组件也已更新。旧主应用仍指向旧组件。
 
-[安装说明与组件直链](docs/winapps-20009.md) · [20009d 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20009) · [游戏联动插件](plugins/game-tools/) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+- **第一次运行 EXE / MSI**：点「准备 Windows 应用 · EXE / MSI」，按提示安装组件，导入完整目录或 ZIP 后运行主程序。无需另装快速 Linux 或 Windows 镜像。
+- **启动时退出**：新版会在启动前检查图形桥是否还在运行。服务已退出时改用软件绘制。可在「图形渲染」查看本次启动选择和退出记录。返回值 1 本身不能说明缺少运行库。
+- **切换环境**：默认使用 Hangover。可在「Windows 工具 → Proton 管理」另装 ARM64 Proton。长按下载目录里的 EXE，检查运行库或试用另一套环境。两套 C 盘独立。
+- **快速 Linux**：点「安装轻量桌面」或「安装快速 XFCE」，主应用自动匹配架构。两者沿用 20009 组件，已安装的用户无需重装。需要独立内核仍可选完整 Debian。
 
-**回归范围**：两款匿名游戏样本分别使用两套运行环境，四次都确认了目标程序的引擎主窗和输入后响应。样本 A 关窗返回 1，样本 B 观察期间未检测到非静音音频。完整可玩性、存读档和手机端表现待验。
+[安装、离线下载与排查](docs/winapps-20010.md) · [20010d 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20010) · [上版说明](docs/winapps-20009.md) · [游戏联动插件](plugins/game-tools/) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+
+**验证范围**：独立 ARM64 Debian 软件渲染环境中，匿名样本 A、B 均能进入设置、返回主菜单并从程序内正常退出。B 仍未采集到非静音音频。存读档、完整游玩、手机端安装和硬件加速尚未验证。
 
 ## Windows 应用 20006 · 旧版独立预览
 
 [下载独立版 · 625.52 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20006/WinArm-Apps-20006-arm64-v8a.apk) · [20006 说明](docs/winapps-20006.md) · [JoiPlay 联动 v1](plugins/game-tools/joiplay.waplugin) · [MTool 联动 v1](plugins/game-tools/mtool.waplugin)
 
-适用于 Android 11+ ARM64。要继续使用独立启动图标，请保留 20006；将此组件更新到 20009 后，改从 WinArm 主应用进入。
+适用于 Android 11+ ARM64。要继续使用独立启动图标，请保留 20006；将此组件更新到 20010 后，改从 WinArm 主应用进入。
 
 内置 Linux 图形桌面、Wine、初始 C 盘和可选的 .NET 10 运行库。无需 Root、ADB 或 Windows 镜像。独立安装，不会升级 20001，也不共用虚拟机工作盘。
 
