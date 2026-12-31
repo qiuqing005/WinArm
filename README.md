@@ -1,17 +1,29 @@
 # 启舱 · WinArm
 
-在 Android 上运行 Windows 程序，或安装独立的 Linux、Windows 系统。**两个 APK 可分别安装，按用途选一个即可。**
+在 Android 上运行 Windows 程序，或使用 Linux、Windows 桌面。**试用 20009d 只需先下载主应用**，桌面和运行环境可在应用内按需安装。
 
-| 想做什么 | 下载 Android 安装包 | 系统要求 |
+| 选择版本 | 下载 | 适用范围 |
 | --- | --- | --- |
-| 打开 EXE、MSI，或联动 JoiPlay / MTool | **[Windows 应用 20006 · 预览版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20006/WinArm-Apps-20006-arm64-v8a.apk)** · 625.52 MiB | Android 11+，ARM64 |
-| 使用 Debian 桌面、Windows 10 / 11 虚拟机或 PE | **[WinArm 20001 · 正式版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk)** · 24.3 MiB | Android 15+，ARM64 或 x86_64 |
+| **20009d · 公开预览版** | **[WinArm 主应用 · 24.81 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20009/WinArm-2.0.0.6-20009.apk)** | Android 11+，ARM64 可运行 EXE / MSI；ARM64 和 x86_64 可选快速 Linux |
+| **20001 · 正式版** | [WinArm 主应用 · 24.3 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk) | Android 15+，ARM64 或 x86_64；Debian、Windows 10 / 11 虚拟机和 PE |
 
-**[JoiPlay 联动 v1](plugins/game-tools/joiplay.waplugin) · [MTool 联动 v1](plugins/game-tools/mtool.waplugin) · [插件安装指南](plugins/game-tools/) · [本次更新](docs/winapps-20006.md)**
+> 20009d 与 20001 是同一主应用的不同版本，不能并排安装。需要留在正式版的用户可继续使用 20001。升级前先保存、退出桌面并备份重要文件，勿卸载旧版。
 
-在 20006 里打开「菜单 → 游戏插件 · JoiPlay / MTool → 一键安装联动」。无需手动下载规则文件。
+## WinArm 20009d · 从首页开始
 
-## Windows 应用 20006 · 游戏联动预览版
+- **打开 EXE / MSI**：点「准备 Windows 应用 · EXE / MSI」。装过独立版的用户点「管理 Windows 应用环境」，把组件更新到 20009。导入完整文件夹或 ZIP 后再运行主程序。无需另装快速 Linux 或 Windows 镜像。
+- **换运行环境**：默认使用 Hangover。可在「Windows 工具 → Proton 管理」另装 ARM64 Proton。长按下载目录里的 EXE，检查运行库、试用或保存设置。两套 C 盘独立，支持单次切回。
+- **使用 Linux**：点「安装轻量桌面」或「安装快速 XFCE」，应用自动匹配架构。两种快速桌面共用文件。需要独立内核时仍可选完整 Debian。
+
+[安装说明与组件直链](docs/winapps-20009.md) · [20009d 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20009) · [游戏联动插件](plugins/game-tools/) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+
+**回归范围**：两款匿名游戏样本分别使用两套运行环境，四次都确认了目标程序的引擎主窗和输入后响应。样本 A 关窗返回 1，样本 B 观察期间未检测到非静音音频。完整可玩性、存读档和手机端表现待验。
+
+## Windows 应用 20006 · 旧版独立预览
+
+[下载独立版 · 625.52 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20006/WinArm-Apps-20006-arm64-v8a.apk) · [20006 说明](docs/winapps-20006.md) · [JoiPlay 联动 v1](plugins/game-tools/joiplay.waplugin) · [MTool 联动 v1](plugins/game-tools/mtool.waplugin)
+
+适用于 Android 11+ ARM64。要继续使用独立启动图标，请保留 20006；将此组件更新到 20009 后，改从 WinArm 主应用进入。
 
 内置 Linux 图形桌面、Wine、初始 C 盘和可选的 .NET 10 运行库。无需 Root、ADB 或 Windows 镜像。独立安装，不会升级 20001，也不共用虚拟机工作盘。
 
