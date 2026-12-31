@@ -4,20 +4,24 @@
 
 | 想做什么 | 下载 Android 安装包 | 系统要求 |
 | --- | --- | --- |
-| 直接打开 EXE、MSI，试用 Windows 桌面软件或游戏 | **[Windows 应用 20003 · 预览版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20003/WinArm-Apps-20003-arm64-v8a.apk)** · 625.45 MiB | Android 11+，ARM64 |
+| 打开 EXE、MSI，或联动 JoiPlay / MTool | **[Windows 应用 20006 · 预览版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20006/WinArm-Apps-20006-arm64-v8a.apk)** · 625.52 MiB | Android 11+，ARM64 |
 | 使用 Debian 桌面、Windows 10 / 11 虚拟机或 PE | **[WinArm 20001 · 正式版](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk)** · 24.3 MiB | Android 15+，ARM64 或 x86_64 |
 
-## Windows 应用 20003 · 预览版
+**[JoiPlay 联动 v1](plugins/game-tools/joiplay.waplugin) · [MTool 联动 v1](plugins/game-tools/mtool.waplugin) · [插件安装指南](plugins/game-tools/) · [本次更新](docs/winapps-20006.md)**
 
-内置 Linux 图形桌面、Wine、初始 C 盘和可选的 .NET 10 运行库。直接安装 APK，无需 Root、ADB 或 Windows 镜像。**它是独立的离线应用，不会升级 20001，也不共用虚拟机工作盘。**
+在 20006 里打开「菜单 → 游戏插件 · JoiPlay / MTool → 一键安装联动」。无需手动下载规则文件。
 
-1. 打开「启舱 · Windows 应用」，等待首次解包。安装后建议另留至少 3 GiB，程序和存档空间另计。
-2. 点「开始 → 导入 / 导出」。单个 EXE 或 MSI 选「从手机导入」；有 DLL、素材或数据目录时选「导入程序目录」。
-3. 选择主程序运行。再次打开用「运行 EXE」或「已安装应用」。
+## Windows 应用 20006 · 游戏联动预览版
 
-> **预览范围**：本包已通过离线检查，尚未完成 Android 安装与运行验证。Unity 正式验收 0/82，兼容性、音画同步、存档重开和性能仍待实测。
+内置 Linux 图形桌面、Wine、初始 C 盘和可选的 .NET 10 运行库。无需 Root、ADB 或 Windows 镜像。独立安装，不会升级 20001，也不共用虚拟机工作盘。
 
-[安装、游戏设置和存档备份](docs/winapps-20003.md) · [20003 发布说明](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-apps-20003) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+1. 首次打开等待解包。安装后建议另留至少 3 GiB，程序、游戏和存档空间另计。从旧版升级请先保存，退出桌面后覆盖安装，别先卸载。
+2. **运行 EXE**：点「菜单 → 导入 / 导出」，导入完整目录或解压 ZIP，选择主程序。保留 20004 的触控手势、程序设置和启动诊断。
+3. **联动 JoiPlay / MTool**：解压后点「游戏插件」，选游戏查看入口与组件建议。复制到手机后，在对应工具中添加或刷新。可从手机导回独立副本。第三方本体与运行组件从官网另装，存档不自动同步。
+
+> **预览范围**：已验证 GitHub 插件下载安装代码和合成目录往返。Android 覆盖安装、工具跳转、游戏兼容性与性能待实测，Unity 正式验收 0/82。20006 增加了联网权限，首次在线获取插件失败时使用内置版。
+
+[20006 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-apps-20006) · [20004 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-apps-20004) · [20003 游戏设置与备份](docs/winapps-20003.md) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
 
 ## WinArm 20001 · 正式版
 
