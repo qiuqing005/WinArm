@@ -1,33 +1,35 @@
 # 启舱 · WinArm
 
-在 Android 上运行 Windows 程序，或使用 Linux、Windows 桌面。**试用 20013 只需先下载主应用**，桌面和运行环境可在应用内按需安装。
+在 Android 上运行 Windows 程序，或使用 Linux、Windows 桌面。**试用 20014 只需先下载主应用**，桌面和运行环境可在应用内按需安装。
 
 | 选择版本 | 下载 | 适用范围 |
 | --- | --- | --- |
-| **20013 · 公开预览版** | **[WinArm 主应用 · 24.81 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20013/WinArm-2.0.0.10-20013.apk)** | Android 11+，ARM64 可运行 EXE / MSI；ARM64 和 x86_64 可选快速 Linux |
+| **20014 · 公开预览版** | **[WinArm 主应用 · 24.81 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20014/WinArm-2.0.0.11-20014.apk)** | Android 11+，ARM64 可运行 EXE / MSI；ARM64 和 x86_64 可选快速 Linux |
 | **20001 · 正式版** | [WinArm 主应用 · 24.3 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-20001/WinArm-2.0.0-20001.apk) | Android 15+，ARM64 或 x86_64；Debian、Windows 10 / 11 虚拟机和 PE |
 
-> 20013 与 20001 是同一主应用的不同版本，不能并排安装。需要留在正式版的用户可继续使用 20001。升级前先保存、退出桌面并备份重要文件，勿卸载旧版。
+> 20014 与 20001 是同一主应用的不同版本，不能并排安装。需要留在正式版的用户可继续使用 20001。升级前先保存、退出桌面并备份重要文件，勿卸载旧版。
 
-## WinArm 20013 · EXE 默认自动选择兼容层
+## WinArm 20014 · 桌面工具、中文输入与后台会话
 
-**升级需要更新主应用和 Apps 两项。** 先覆盖安装上方主应用，再点「管理 Windows 应用环境 → 从 GitHub 下载并更新 · 20013」。确认显示「当前 20013」后进入桌面。旧主应用无法下载或导入新版组件。
+**已经装过？** 覆盖安装上方主应用，确认首页为 **2.0.0.11**。点「管理 Windows 应用环境 → 从 GitHub 下载并更新 · 20014」，直到管理页显示 **当前 20014**。只更新主应用仍会进入旧桌面。请勿清除数据。
 
-- **首次运行**：点「准备 Windows 应用 · EXE / MSI」，按提示安装组件。从首页「导入文件」导入完整目录或解压 ZIP，再运行主程序。无需另装 Windows 镜像或快速 Linux。
-- **直接打开 EXE**：桌面保持「自动识别」。对下载目录里未手选环境的程序，文件管理器、应用菜单和导入后的启动使用同一套规则。匹配的 32 位 Unity Mono 整包优先用已安装的 Proton，其他程序使用内置 Hangover。可在「Windows 工具 → Proton 管理」另装 Proton。
-- **手选与存档**：原有手选优先。长按 EXE 可试用一次，或选择「运行环境 → 自动选择（推荐）」并保存以恢复自动选择。两套环境共用下载目录，C 盘和盘内存档各自独立。切换后找不到存档时，请选回原环境。
-- **画面与声音**：部分 32 位游戏可按资源情况调整窗口和音频缓冲。启动后看「图形渲染」中的环境和选择原因；断音看「运行信息」里的非静音帧和播放进度。
-- **快速 Linux**：点「安装轻量桌面」或「安装快速 XFCE」，主应用自动匹配架构。两者沿用 20009，已安装的用户无需重装。需要独立内核可选完整 Debian。
+**第一次使用？** 点「准备 Windows 应用 · EXE / MSI」，按提示安装 Apps（631.45 MiB）。从首页「导入文件」导入完整目录或解压 ZIP，再运行主程序。无需另装 Windows 镜像或快速 Linux。快速 Linux 两种架构仍是 20009，已安装的用户无需重装。
 
-[安装、离线下载与排查](docs/winapps-20013.md) · [20013 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20013) · [上版说明](docs/winapps-20011.md) · [游戏联动插件](plugins/game-tools/) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+- **桌面工具**：在「Windows 工具」里打开 Debian 终端、Windows 命令提示符、兼容性设置或卸载程序。修复小屏设置窗口的底部按钮被任务栏遮挡的问题。
+- **中文输入**：点目标输入框，打开「中文输入」，用离线拼音选字，粘贴到应用或终端。Proton 补齐中文字体回退，保留已有自定义映射。
+- **运行 EXE**：默认自动选择兼容层，已保存的手选优先。长按下载目录中的 EXE 可安装 Proton 或只试用一次。两个环境共用下载目录，C 盘和盘内存档独立。找不到存档时先选回原环境。
+- **切换应用**：切到后台时暂停画面和声音。允许通知后可点通知回到原桌面。结束会话需确认，重要进度请先保存。
+- **游戏插件**：内置 JoiPlay 和 MTool 联动规则，可离线识别目录并复制文件。第三方工具本体和引擎需另装。
 
-**验证范围**：文件管理器入口和包内脚本已完成隔离回归，50 组启动请求的目标环境及 C 盘符合预期。手机安装、实际游戏交互、GPU 加速、帧率和声音输出未实测。
+[安装、离线下载与排查](docs/winapps-20014.md) · [20014 发布页](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20014) · [上版 20013](https://github.com/qiuqing005/WinArm/releases/tag/v2.0.0-20013) · [自动选择说明](docs/winapps-20013.md) · [游戏联动插件](plugins/game-tools/) · [反馈问题](https://github.com/qiuqing005/WinArm/issues/new)
+
+**验证范围**：Android 16 x86_64 模拟器实测主应用从 20013 升级后保留所选空实例。Apps 分别在 Android 测试包和 ARM64 Debian 快照验证桌面操作、工具及 Proton 中文显示和重开。ARM64 手机整包、实际游戏、硬件 GPU 和音频流畅度尚未验证。
 
 ## Windows 应用 20006 · 旧版独立预览
 
 [下载独立版 · 625.52 MiB](https://github.com/qiuqing005/WinArm/releases/download/v2.0.0-apps-20006/WinArm-Apps-20006-arm64-v8a.apk) · [20006 说明](docs/winapps-20006.md) · [JoiPlay 联动 v1](plugins/game-tools/joiplay.waplugin) · [MTool 联动 v1](plugins/game-tools/mtool.waplugin)
 
-适用于 Android 11+ ARM64。要继续使用独立启动图标，请保留 20006；将此组件更新到 20013 后，改从 WinArm 主应用进入。
+适用于 Android 11+ ARM64。要继续使用独立启动图标，请保留 20006；将此组件更新到 20014 后，改从 WinArm 主应用进入。
 
 内置 Linux 图形桌面、Wine、初始 C 盘和可选的 .NET 10 运行库。无需 Root、ADB 或 Windows 镜像。独立安装，不会升级 20001，也不共用虚拟机工作盘。
 
